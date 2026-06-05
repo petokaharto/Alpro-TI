@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; color: white; font-size: 14px; cursor: pointer; border:none;}
+        .btn-add { background-color: #28a745; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-logout { background-color: #6c757d; }
+        input { padding: 8px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Halaman Admin (Kelola Petugas)</h2>
+            <a href="/logout" class="btn btn-logout">Logout</a>
+        </div>
+
+        <h3>Tambah Petugas Baru</h3>
+        <form method="POST" action="/admin?action=add">
+            <input type="text" name="username" placeholder="Username Baru" required>
+            <input type="password" name="password" placeholder="Password Baru" required>
+            <button type="submit" class="btn btn-add">Tambah</button>
+        </form>
+
+        <h3>Daftar Petugas Parkir</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Password (Aksi Edit)</th>
+                <th>Aksi Hapus</th>
+            </tr>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <form method="POST" action="/admin?action=edit">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <td><input type="text" name="username" value="{{.Username}}" required></td>
+                    <td>
+                        <input type="text" name="password" value="{{.Password}}" required>
+                        <button type="submit" class="btn btn-add" style="background-color: #007bff">Simpan</button>
+                    </td>
+                </form>
+                <td>
+                    <a href="/admin?action=delete&id={{.ID}}" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus?')">Hapus</a>
+                </td>
+            </tr>
+            {{end}}
+        </table>
+    </div>
+</body>
+</html>
